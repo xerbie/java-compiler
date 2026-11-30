@@ -9,8 +9,11 @@ public class Main {
         System.out.println("what do you want to convert?");
         String input = scanner.nextLine();
         InputToAssembly inputToAssembly = new InputToAssembly();
+        AssemblyToHex assemblyToHex = new AssemblyToHex();
 
-        System.out.println(inputToAssembly.inputToAssembly(input));
+        String assemblyCode = inputToAssembly.inputToAssembly(input);
 
+        System.out.print(assemblyCode);
+        assemblyToHex.printHex(assemblyCode);
     }
 }
