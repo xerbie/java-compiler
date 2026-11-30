@@ -1,4 +1,9 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import static java.util.Map.entry;
 
 public class InputToAssembly {
@@ -40,16 +45,35 @@ public class InputToAssembly {
                 assemblyResult.append("LDBA 0x" + hex + ", i\n");
                 assemblyResult.append("STBA 0xFC16, d\n");
             }
-        } else if (input.contains("+")) {
-            //TODO: make this more solid for the math aspect
+            assemblyResult.append("STOP\n");
+            assemblyResult.append(".END\n");
+
+        } else if (input.contains("+") || input.contains("-") || input.contains("*")|| input.contains("/")) { //Aurelia
+            //get the variable
+            String[] splitInput1 = input.split("=");
+            String variable = splitInput1[0].toString().trim();
+            Pattern pattern = Pattern.compile("-?\\d+");
+            Matcher matcher = pattern.matcher(input);
+
+            //get math values
+            List<Integer> numbers = new ArrayList<>();
+            while (matcher.find()) {
+                numbers.add(Integer.parseInt(matcher.group()));
+            }
+            int value1 = numbers.getFirst();
+            int value2 = numbers.getLast();
+
+            //print assembly result
+            assemblyResult.append("LDWA " + value1 + ", i\n");
+            assemblyResult.append("ADDA " + value2 + ", i\n");
+            assemblyResult.append("STWA " + variable + ", d\n");
+            assemblyResult.append("STOP\n");
+            assemblyResult.append(variable + ": .WORD 0\n");
+            assemblyResult.append(".END");
+
         } else {
-            //TODO: this can change later / just get rid of it
-            System.out.println("Enter a valid input for this system.");
+            System.out.println("Not a valid input for this program.");
         }
-
-
-        assemblyResult.append("STOP\n");
-        assemblyResult.append(".END\n");
 
         return assemblyResult.toString();
     }
