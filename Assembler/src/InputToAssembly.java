@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 import static java.util.Map.entry;
 
-public class InputToAssembly {
+public class InputToAssembly { //Xerin
     Map<Character, String> charsToHex = Map.ofEntries(
         // Numbers 1 - 9
         entry('0', "30"), entry('1', "31"), entry('2', "32"), entry('3', "33"), entry('4', "34"),
